@@ -238,8 +238,8 @@
       unside(); main.classList.remove('lean');
       sub.classList.remove('no-room'); rule.classList.remove('no-room'); rule2.classList.remove('no-room'); who.classList.remove('no-room');
       main.style.removeProperty('--below');
+      if (tall()) return;
       if (innerWidth > innerHeight && side()) return;
-      if (innerHeight >= innerWidth && tall()) return;
       columns();
       ruleWidth();
       main.style.setProperty('--text-h', text.offsetHeight + 'px');
