@@ -213,7 +213,7 @@
   <h1 class="wordmark">Ghostwood Labs</h1>
   <p class="sr">Web design, analytics, prototypes, research, automation, side-quests.</p>
   <nav class="site" aria-label="Site"><span class="pair"><a href="/web-design/">Web Design</a></span><span class="sep" aria-hidden="true"> &middot; </span><span class="pair"><a href="/analytics/">Data Analytics</a></span></nav>
-  <nav class="site more" aria-label="More"><span class="pair"><a href="/web-design/#h-work">Our Work</a></span><span class="sep" aria-hidden="true"> &middot; </span><span class="pair"><a href="/web-design/#contact">Contact</a></span></nav>
+  <nav class="site more" aria-label="More"><span class="pair"><a href="/web-design/#h-work">Examples</a></span><span class="sep" aria-hidden="true"> &middot; </span><span class="pair"><a href="/web-design/#contact">Contact</a></span></nav>
   <div class="rule" aria-hidden="true"></div>
   <p class="sub" aria-hidden="true">
     <span>Prototypes</span>
@@ -346,6 +346,7 @@
       if (!on) return;
       half = (w - gap) / 2;
       navs.forEach(function (v) { v.classList.add('mid'); });
+      links.forEach(function (a) { a.style.letterSpacing = '.0744em'; a.style.setProperty('--ls', '.0744em'); });
       links.forEach(function (a) { widest = Math.max(widest, textWidth(a)); });
       size = parseFloat(getComputedStyle(nav).fontSize);
       navs.forEach(function (v) {
@@ -353,11 +354,7 @@
         v.style.width = w + 'px';
         v.querySelector('.sep').style.width = gap + 'px';
       });
-      links.forEach(function (a) {
-        var k = a.textContent.length, ls = (half - textWidth(a)) / (k - 1);
-        a.parentNode.style.width = half + 'px';
-        a.style.letterSpacing = ls + 'px'; a.style.setProperty('--ls', ls + 'px');
-      });
+      links.forEach(function (a) { a.parentNode.style.width = half + 'px'; });
     }
     function ruleWidth() {
       var l = Infinity, r = -Infinity, ls = parseFloat(getComputedStyle(spans[0]).letterSpacing) || 0, box = text.getBoundingClientRect();
