@@ -11,6 +11,7 @@
 <link rel="me" href="https://mastodon.social/@ghostwoodlabs">
 <script>if (/[?&]motion=reduce(&|$)/.test(location.search) || matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.dataset.motion = "reduce";</script>
 <link rel="preload" href="/fonts/IBMPlexMono-Medium-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/IBMPlexMono-SemiBold-Latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="icon" href="/favicon.ico?v=5" sizes="48x48">
 <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml" sizes="any">
@@ -33,6 +34,13 @@
     font-weight: 500;
     font-display: swap;
     src: url(/fonts/IBMPlexMono-Medium-Latin.woff2) format("woff2");
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(/fonts/IBMPlexMono-SemiBold-Latin.woff2) format("woff2");
   }
   :root {
     --ground: #141a20;
@@ -101,10 +109,11 @@
     .mark path:nth-child(9), .mark path:nth-child(10)   { animation-delay: .85s; }
     .mark path:nth-child(4)                             { animation-delay: .95s; }
 
-    .wordmark, .text nav, .rule, .sub, .who, footer { opacity: 0; animation: rise .7s cubic-bezier(.4, 0, .2, 1) forwards; }
+    .wordmark, .contact, .text nav, .rule, .sub, .who, footer { opacity: 0; animation: rise .7s cubic-bezier(.4, 0, .2, 1) forwards; }
     .wordmark { animation-delay: .45s; }
     .text nav { animation-delay: .55s; }
     .rule { animation-delay: .65s; }
+    .rule0, .contact { animation-delay: .5s; }
     .sub { animation-delay: .75s; }
     .rule2 { animation-delay: .85s; }
     .who, footer { animation-delay: .95s; }
@@ -122,9 +131,10 @@
   main.side .text nav .pair, main.side .text nav .pair + .sep + .pair, main.tall .text nav .pair, main.tall .text nav .pair + .sep + .pair { display: inline; letter-spacing: inherit; padding-left: 0; }
   main.side .sub, main.tall .sub { font-size: calc(.52 * var(--wordmark-size)); }
   main.tall .mark, main.tall .text { flex: none; }
-  main.tall .rule { margin-top: calc(.06 * var(--col)); }
-  main.tall .sub { margin-top: calc(.038 * var(--col)); }
-  main.tall .rule2 { margin-top: calc(.047 * var(--col)); }
+  main.tall .rule { margin-top: calc(.03 * var(--col)); }
+  main.tall .sub { margin-top: calc(.022 * var(--col)); }
+  main.tall .rule2 { margin-top: calc(.028 * var(--col)); }
+  main.tall .text nav.site:not(.more) { margin-top: calc(.025 * var(--col)); }
   main.side .mark, main.side .text { flex: none; }
   .wordmark {
     font-family: var(--mono);
@@ -138,11 +148,21 @@
     padding-left: .1em;
   }
   .sub.no-room, .rule.no-room, .who.no-room { display: none; }
-  .who { margin-top: 1em; font-size: calc(.607 * var(--wordmark-size)); line-height: 1.55; letter-spacing: .02em; color: var(--ink-mid); white-space: nowrap; }
-  main.tall .who { margin-top: calc(.05 * var(--col)); }
+  .who { margin-top: 1em; font-size: clamp(12px, 1.8vmin, 18px); line-height: 1.7; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-mid); white-space: nowrap; }
+  main.side .who, main.tall .who { font-size: calc(.52 * var(--wordmark-size)); }
+  main.tall .who { margin-top: calc(.03 * var(--col)); }
   main.side footer { position: static; padding: 0; margin-top: calc(1.2 * var(--gap)); }
   .rule.rule2 { margin-top: .7em; margin-bottom: 0; }
-  .text nav { --ls: .0744em; margin-top: var(--nav-gap); font-size: var(--nav-size); letter-spacing: var(--ls); line-height: 1.6; text-transform: uppercase; color: var(--ink-dim); padding-left: var(--ls); }
+  .rule.rule0 { margin-top: var(--nav-gap); }
+  main.tall .rule.rule0 { margin-top: calc(.045 * var(--col)); }
+  .contact { margin: var(--nav-gap) 0 0; font-size: var(--nav-size); font-weight: 600; line-height: 1; letter-spacing: .0744em; text-transform: uppercase; text-align: center; white-space: nowrap; position: relative; }
+  main.tall .contact { margin-top: calc(.045 * var(--col)); }
+  main.side .contact { margin-top: calc(.5 * var(--nav-gap)); }
+  main.side .who { line-height: 1.45; }
+  main.side .rule.rule0 { margin-top: calc(.6 * var(--nav-gap)); }
+  .contact a { color: var(--gold); text-decoration: none; display: inline-block; padding: 12px 4px; margin: -12px -4px; padding-left: calc(4px + .0744em); }
+  .contact a:hover, .contact a:focus-visible { color: var(--ink); }
+  .text nav { --ls: .0744em; margin-top: var(--nav-gap); font-size: var(--nav-size); letter-spacing: var(--ls); line-height: 1.6; font-weight: 600; text-transform: uppercase; color: var(--ink-dim); padding-left: var(--ls); }
   .text nav .pair { white-space: nowrap; }
   .text nav a { color: var(--gold); text-decoration: none; display: inline-block; padding: 12px 4px; margin: -12px -4px; background: linear-gradient(currentColor, currentColor) no-repeat 4px calc(100% - 9px) / 0 1px; transition: background-size .2s, color .15s; }
   .text nav a:hover, .text nav a:focus-visible { color: var(--ink); background-size: calc(100% - 8px - var(--ls)) 1px; }
@@ -180,7 +200,8 @@
   .sub span::before { content: "\00B7"; position: absolute; left: -1.6em; width: 1.6em; text-align: center; letter-spacing: 0; }
   .sub span.line-start::before { visibility: hidden; }
   .sub.stacked span { text-align: center; }
-  html[data-motion="reduce"] .sub, html[data-motion="reduce"] .rule, html[data-motion="reduce"] .who, html[data-motion="reduce"] .text nav, html[data-motion="reduce"] footer { animation: none; opacity: 1; }
+  .who.mid { text-align: left; margin-left: auto; margin-right: auto; }
+  html[data-motion="reduce"] .sub, html[data-motion="reduce"] .rule, html[data-motion="reduce"] .who, html[data-motion="reduce"] .contact, html[data-motion="reduce"] .text nav, html[data-motion="reduce"] footer { animation: none; opacity: 1; }
   html[data-motion="reduce"] .mark path, html[data-motion="reduce"] .mark .o:nth-child(n) { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; opacity: 1; }
   html[data-motion="reduce"] .wordmark { animation: none; opacity: 1; }
 
@@ -211,32 +232,36 @@
   </svg>
   <div class="text">
   <h1 class="wordmark">Ghostwood Labs</h1>
-  <p class="sr">Web design, analytics, prototypes, research, automation, side-quests.</p>
+  <p class="contact"><a href="/web-design/#contact">Contact Us</a></p>
+  <div class="rule rule0" aria-hidden="true"></div>
+  <p class="sr">Web design, data analytics, prototypes, mobile apps, dashboards, automation, side-quests.</p>
   <nav class="site" aria-label="Site"><span class="pair"><a href="/web-design/">Web Design</a></span><span class="sep" aria-hidden="true"> &middot; </span><span class="pair"><a href="/analytics/">Data Analytics</a></span></nav>
-  <nav class="site more" aria-label="More"><span class="pair"><a href="/web-design/#h-work">Examples</a></span><span class="sep" aria-hidden="true"> &middot; </span><span class="pair"><a href="/web-design/#contact">Contact</a></span></nav>
+  <nav class="site more" aria-label="More"><span class="pair"><a href="/web-design/#h-work">Our Builds</a></span><span class="sep" aria-hidden="true"> &middot; </span><span class="pair"><a href="https://here.events/">Nearby Events</a></span></nav>
   <div class="rule" aria-hidden="true"></div>
   <p class="sub" aria-hidden="true">
     <span>Prototypes</span>
-    <span>Research</span>
+    <span>Data analytics</span>
+    <span>Mobile apps</span>
+    <span>Dashboards</span>
     <span>Automation</span>
     <span>Side-quests</span>
   </p>
   <div class="rule rule2" aria-hidden="true"></div>
-  <p class="who">In the PNW<br>Helping clients everywhere</p>
+  <p class="who"><span>From the Pacific Northwest</span><br><span>Helping clients everywhere</span></p>
   </div>
 </main>
 <footer><a href="mailto:hello@ghostwoodlabs.com">hello@ghostwoodlabs.com</a><br>&copy; 2026 Ghostwood Labs LLC</footer>
 <script>
 
   (function () {
-    var footer = document.querySelector('footer'), main = document.querySelector('main'), mark = document.querySelector('.mark'), text = document.querySelector('.text'), sub = document.querySelector('.sub'), rule = document.querySelector('.rule'), rule2 = document.querySelector('.rule2'), who = document.querySelector('.who'), nav = document.querySelector('.text nav'), spans = sub.querySelectorAll('span'), n = spans.length;
+    var footer = document.querySelector('footer'), main = document.querySelector('main'), mark = document.querySelector('.mark'), text = document.querySelector('.text'), sub = document.querySelector('.sub'), rule = document.querySelector('.rule:not(.rule0)'), rule0 = document.querySelector('.rule0'), contact = document.querySelector('.contact'), rule2 = document.querySelector('.rule2'), who = document.querySelector('.who'), lines = document.querySelectorAll('.who span'), nav = document.querySelector('.text nav'), spans = sub.querySelectorAll('span'), n = spans.length;
     var forced = /[?&]motion=reduce(&|$)/.test(location.search), mq = matchMedia('(prefers-reduced-motion: reduce)');
     function textWidth(s) { var r = document.createRange(); r.selectNodeContents(s); return r.getBoundingClientRect().width; }
     function layout() {
       var foot = parseFloat(getComputedStyle(main).getPropertyValue('--foot')) || 76;
       var gap = Math.min(40, Math.max(18, .04 * Math.min(innerWidth, innerHeight)));
       unside(); main.classList.remove('lean');
-      sub.classList.remove('no-room'); rule.classList.remove('no-room'); rule2.classList.remove('no-room'); who.classList.remove('no-room');
+      sub.classList.remove('no-room'); rule0.classList.remove('no-room'); rule.classList.remove('no-room'); rule2.classList.remove('no-room'); who.classList.remove('no-room');
       main.style.removeProperty('--below');
       if (tall()) return;
       if (innerWidth > innerHeight && side()) return;
@@ -247,7 +272,7 @@
       if (text.getBoundingClientRect().bottom > innerHeight - foot) {
         main.style.removeProperty('--below');
         if (side()) return;
-        sub.classList.add('no-room'); rule.classList.add('no-room'); rule2.classList.add('no-room'); who.classList.add('no-room');
+        sub.classList.add('no-room'); rule0.classList.add('no-room'); rule.classList.add('no-room'); rule2.classList.add('no-room'); who.classList.add('no-room');
         main.style.setProperty('--text-h', text.offsetHeight + 'px');
       }
     }
@@ -289,7 +314,7 @@
       columns();
       ruleWidth();
       var tb = text.getBoundingClientRect(), mb = mark.getBoundingClientRect();
-      if (tb.top >= 12 && tb.bottom <= innerHeight - 12 && mb.left >= 16 && tb.right <= innerWidth - 16 && mb.width >= .9 * (tb.height - footer.offsetHeight)) return true;
+      if (tb.top >= 12 && tb.bottom <= innerHeight - 12 && mb.left >= 16 && tb.right <= innerWidth - 16 && mb.width >= .9 * (tb.height - footer.offsetHeight - contact.offsetHeight)) return true;
       unside();
       columns();
       ruleWidth();
@@ -326,7 +351,7 @@
       if (cols !== 2) return;
       ls = parseFloat(getComputedStyle(spans[0]).letterSpacing) || 0;
       gap = parseFloat(getComputedStyle(sub).columnGap) || 0;
-      spans.forEach(function (s, i) { max[i % 2] = Math.max(max[i % 2], textWidth(s) - ls); });
+      spans.forEach(function (s, i) { max[i % 2] = Math.max(max[i % 2], textWidth(s) - s.textContent.length * ls); });
       extra = sub.clientWidth - gap - max[0] - max[1];
       if (extra < 0) { sub.style.width = ''; extra = 0; }
       half = (sub.clientWidth - gap) / 2; fits = extra > 0;
@@ -343,26 +368,59 @@
       var navs = text.querySelectorAll('nav'), links = text.querySelectorAll('nav a'), half, widest = 0, size;
       navs.forEach(function (v) { v.classList.remove('mid'); v.style.width = ''; v.style.fontSize = ''; v.querySelector('.sep').style.width = ''; });
       links.forEach(function (a) { a.style.letterSpacing = ''; a.style.removeProperty('--ls'); a.parentNode.style.width = ''; });
+      who.classList.remove('mid'); who.style.width = ''; who.style.fontSize = ''; contact.style.fontSize = '';
+      lines.forEach(function (s) { s.style.letterSpacing = ''; s.style.marginRight = ''; });
       if (!on) return;
       half = (w - gap) / 2;
       navs.forEach(function (v) { v.classList.add('mid'); });
-      links.forEach(function (a) { a.style.letterSpacing = '.0744em'; a.style.setProperty('--ls', '.0744em'); });
+      links.forEach(function (a) { a.style.letterSpacing = '.02em'; a.style.setProperty('--ls', '.02em'); });
       links.forEach(function (a) { widest = Math.max(widest, textWidth(a)); });
       size = parseFloat(getComputedStyle(nav).fontSize);
       navs.forEach(function (v) {
-        if (widest * 1.03 > half) v.style.fontSize = size * half / (widest * 1.03) + 'px';
+        v.style.fontSize = size * half / (widest * 1.03) + 'px';
         v.style.width = w + 'px';
         v.querySelector('.sep').style.width = gap + 'px';
       });
+      contact.style.fontSize = navs[0].style.fontSize;
       links.forEach(function (a) { a.parentNode.style.width = half + 'px'; });
+      links.forEach(function (a) { spread(a, half); a.style.setProperty('--ls', a.style.letterSpacing); });
+      widest = 0;
+      lines.forEach(function (s) { s.style.letterSpacing = '0'; widest = Math.max(widest, textWidth(s)); });
+      size = parseFloat(getComputedStyle(footer.querySelector('a')).fontSize);
+      widest *= size / parseFloat(getComputedStyle(who).fontSize);
+      who.style.fontSize = size + 'px';
+      if (widest * 1.01 > w) { who.style.fontSize = size * w / (widest * 1.01) + 'px'; widest = w / 1.01; }
+      w = Math.max(.8 * w, widest);
+      who.classList.add('mid'); who.style.width = w + 'px';
+      lines.forEach(function (s) { spread(s, w); s.style.marginRight = '-' + s.style.letterSpacing; });
+    }
+    function spread(el, w) {
+      var k = el.textContent.length;
+      el.style.letterSpacing = '0';
+      if (k > 1) el.style.letterSpacing = (w - textWidth(el)) / (k - 1) + 'px';
     }
     function ruleWidth() {
       var l = Infinity, r = -Infinity, ls = parseFloat(getComputedStyle(spans[0]).letterSpacing) || 0, box = text.getBoundingClientRect();
-      if (getComputedStyle(sub).display !== 'grid') { [rule, rule2].forEach(function (x) { x.style.width = ''; x.style.marginLeft = ''; x.style.marginRight = ''; }); return; }
-      [rule, rule2].forEach(function (x) { x.style.width = '0'; x.style.marginLeft = '0'; });
+      contact.style.left = ''; contact.style.top = '';
+      if (getComputedStyle(sub).display !== 'grid') { [rule0, rule, rule2].forEach(function (x) { x.style.width = ''; x.style.marginLeft = ''; x.style.marginRight = ''; }); return; }
+      [rule0, rule, rule2].forEach(function (x) { x.style.width = '0'; x.style.marginLeft = '0'; });
       box = text.getBoundingClientRect();
       spans.forEach(function (s) { var rg = document.createRange(); rg.selectNodeContents(s); var b = rg.getBoundingClientRect(); l = Math.min(l, b.left); r = Math.max(r, b.right - (parseFloat(getComputedStyle(s).letterSpacing) || ls)); });
-      [rule, rule2].forEach(function (x) { x.style.width = Math.round(r - l) + 'px'; x.style.marginLeft = Math.round(l - box.left) + 'px'; x.style.marginRight = '0'; });
+      [rule0, rule, rule2].forEach(function (x) { x.style.width = Math.round(r - l) + 'px'; x.style.marginLeft = Math.round(l - box.left) + 'px'; x.style.marginRight = '0'; });
+      centre();
+    }
+    function ink(el) {
+      var c = ink.c || (ink.c = document.createElement('canvas').getContext('2d')), st = getComputedStyle(el), rg = document.createRange(), b, m, base;
+      c.font = st.fontWeight + ' ' + st.fontSize + ' ' + st.fontFamily; m = c.measureText(el.textContent.toUpperCase());
+      rg.selectNodeContents(el); b = rg.getBoundingClientRect();
+      base = b.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+      return { top: base - m.actualBoundingBoxAscent, bottom: base + m.actualBoundingBoxDescent, mid: (b.left + b.right - (parseFloat(st.letterSpacing) || 0)) / 2 };
+    }
+    function centre() {
+      var r0 = rule0.getBoundingClientRect(), w = ink(document.querySelector('.wordmark')), k = ink(contact.firstChild);
+      if (!r0.width || !('fontBoundingBoxAscent' in TextMetrics.prototype)) return;
+      contact.style.left = ((r0.left + r0.right) / 2 - k.mid).toFixed(2) + 'px';
+      contact.style.top = ((w.bottom + r0.top - k.top - k.bottom) / 2).toFixed(2) + 'px';
     }
     layout();
     addEventListener('resize', layout);
