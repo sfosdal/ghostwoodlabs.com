@@ -8,3 +8,5 @@
 /preview/ / 301
 /gordon /demo/gordon/ 301
 /gordon/* /demo/gordon/:splat 301
+/river /demo/streamline/ 301
+/river/* /demo/streamline/:splat 301
