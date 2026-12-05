@@ -131,6 +131,7 @@
   main.side .text nav .pair, main.side .text nav .pair + .sep + .pair, main.tall .text nav .pair, main.tall .text nav .pair + .sep + .pair { display: inline; letter-spacing: inherit; padding-left: 0; }
   main.side .sub, main.tall .sub { font-size: calc(.52 * var(--wordmark-size)); }
   main.tall .mark, main.tall .text { flex: none; }
+  main.scroll { height: auto; min-height: var(--vh); padding-top: 32px; padding-bottom: calc(var(--foot) + 32px); }
   main.tall .rule { margin-top: calc(.03 * var(--col)); }
   main.tall .sub { margin-top: calc(.022 * var(--col)); }
   main.tall .rule2 { margin-top: calc(.028 * var(--col)); }
@@ -272,11 +273,16 @@
       if (text.getBoundingClientRect().bottom > innerHeight - foot) {
         main.style.removeProperty('--below');
         if (side()) return;
-        sub.classList.add('no-room'); rule0.classList.add('no-room'); rule.classList.add('no-room'); rule2.classList.add('no-room'); who.classList.add('no-room');
-        main.style.setProperty('--text-h', text.offsetHeight + 'px');
+        scroll();
       }
     }
-    function unside() { main.classList.remove('side', 'tall'); main.style.removeProperty('--col'); if (footer.parentNode !== document.body) { main.after(footer); sync(); } }
+    function scroll() {
+      main.classList.add('tall', 'scroll');
+      main.style.setProperty('--col', Math.max(160, Math.min(innerWidth - 48, 480)) + 'px');
+      columns();
+      ruleWidth();
+    }
+    function unside() { main.classList.remove('side', 'tall', 'scroll'); main.style.removeProperty('--col'); if (footer.parentNode !== document.body) { main.after(footer); sync(); } }
     function sync() {
       var a = who.getAnimations && who.getAnimations()[0], b = footer.getAnimations && footer.getAnimations()[0];
       if (a && b && a.startTime !== null) b.startTime = a.startTime;
