@@ -131,7 +131,7 @@
   main.side .text nav .pair, main.side .text nav .pair + .sep + .pair, main.tall .text nav .pair, main.tall .text nav .pair + .sep + .pair { display: inline; letter-spacing: inherit; padding-left: 0; }
   main.side .sub, main.tall .sub { font-size: calc(.52 * var(--wordmark-size)); }
   main.tall .mark, main.tall .text { flex: none; }
-  main.scroll { height: auto; min-height: var(--vh); padding-top: 32px; padding-bottom: calc(var(--foot) + 32px); }
+  main.scroll { height: auto; min-height: var(--vh); padding-top: 32px; padding-bottom: calc(var(--foot) + 32px); --mark-size: min(calc(.9 * var(--col)), max(120px, calc(.45 * var(--vh)))); gap: calc(.156 * var(--mark-size)); }
   main.tall .rule { margin-top: calc(.03 * var(--col)); }
   main.tall .sub { margin-top: calc(.022 * var(--col)); }
   main.tall .rule2 { margin-top: calc(.028 * var(--col)); }
@@ -308,7 +308,12 @@
         if (h <= avail) break;
         col = Math.floor(col * Math.min(.98, avail / h));
       }
-      if (h <= avail && col >= 200) return true;
+      if (h <= avail && col >= 200) {
+        if (innerWidth >= 640 || col >= Math.min(.75 * Math.min(innerWidth - 48, 480), 260)) return true;
+        unside();
+        scroll();
+        return true;
+      }
       unside();
       columns();
       ruleWidth();
